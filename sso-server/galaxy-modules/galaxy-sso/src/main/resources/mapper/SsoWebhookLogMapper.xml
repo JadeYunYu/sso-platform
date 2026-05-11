@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.galaxy.sso.mapper.SsoWebhookLogMapper">
+
+    <resultMap type="com.galaxy.sso.domain.SsoWebhookLog" id="SsoWebhookLogResult">
+        <id property="id" column="id"/>
+        <result property="appId" column="app_id"/>
+        <result property="appName" column="app_name"/>
+        <result property="eventType" column="event_type"/>
+        <result property="resourceType" column="resource_type"/>
+        <result property="resourceId" column="resource_id"/>
+        <result property="resourceName" column="resource_name"/>
+        <result property="webhookUrl" column="webhook_url"/>
+        <result property="requestBody" column="request_body"/>
+        <result property="responseCode" column="response_code"/>
+        <result property="responseBody" column="response_body"/>
+        <result property="success" column="success"/>
+        <result property="errorMsg" column="error_msg"/>
+        <result property="durationMs" column="duration_ms"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="selectSsoWebhookLogVo">
+        select id, app_id, app_name, event_type, resource_type, resource_id, resource_name,
+               webhook_url, request_body, response_code, response_body, success, error_msg, duration_ms, create_time
+        from sso_webhook_log
+    </sql>
+
+</mapper>

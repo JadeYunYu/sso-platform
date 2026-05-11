@@ -1,0 +1,97 @@
+// 基础颜色
+$blue: #324157;
+$light-blue: #333c46;
+$red: #C03639;
+$pink: #E65D6E;
+$green: #30B08F;
+$tiffany: #4AB7BD;
+$yellow: #FEC171;
+$panGreen: #30B08F;
+
+// 默认主题变量
+$menuText: #bfcbd9;
+$menuActiveText: #409eff;
+$menuBg: #304156;
+$menuHover: #263445;
+
+// 浅色主题
+$menuLightBg: #ffffff;
+$menuLightHover: #f0f1f5;
+$menuLightText: #303133;
+$menuLightActiveText: #409EFF;
+
+// 基础变量
+$base-sidebar-width: 200px;
+$base-sidebar-collapsed-width: 54px;
+$base-header-height: 50px;
+$base-sidebar-logo-height: 50px;
+
+// 组件变量
+$--color-primary: #409EFF;
+$--color-success: #67C23A;
+$--color-warning: #E6A23C;
+$--color-danger: #F56C6C;
+$--color-info: #909399;
+
+// CSS变量定义
+:root {
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: #f0f2f5;
+  --el-bg-color-overlay: #ffffff;
+
+  // 亮色模式变量
+  --sidebar-bg: #{$menuLightBg};
+  --sidebar-text: #{$menuLightText};
+  --menu-hover: #{$menuLightHover};
+  --menu-hover-bg: #DAE9FB;
+
+  // 布局尺寸变量
+  --header-height: #{$base-header-height};
+  --sidebar-width: #{$base-sidebar-width};
+  --sidebar-collapsed-width: #{$base-sidebar-collapsed-width};
+
+  --navbar-bg: #ffffff;
+  --navbar-text: #303133;
+
+  // 内容区背景
+  --main-bg: #f0f2f5;
+
+  // 边框颜色
+  --border-color: #e4e7ed;
+  --border-shadow: rgba(0, 21, 41, 0.08);
+
+  // 标签栏
+  --tags-bg: #ffffff;
+  --tags-item-bg: #DAE9FB;
+  --tags-item-border: #DAE9FB;
+  --tags-item-text: #5f6368;
+
+  // 业务自定义变量
+  --card-bg: #ffffff;
+  --card-shadow: rgba(0, 0, 0, 0.05);
+  --hover-bg: #f5f7fa;
+  --active-bg: #ecf5ff;
+}
+
+// 暗黑模式变量
+html.dark {
+  --el-bg-color: #141414;
+  --el-bg-color-overlay: #1d1e1f;
+  --el-text-color-primary: #ffffff;
+  --el-text-color-regular: #d0d0d0;
+  --el-border-color: #434343;
+
+  --sidebar-bg: #141414;
+  --sidebar-text: #ffffff;
+  --menu-hover: #2d2d2d;
+
+  --navbar-bg: #141414;
+  --navbar-text: #ffffff;
+
+  --main-bg: #141414;
+
+  --card-bg: #1d1e1f;
+  --card-shadow: rgba(0, 0, 0, 0.2);
+  --hover-bg: #262727;
+  --active-bg: rgba(64, 158, 255, 0.2);
+}

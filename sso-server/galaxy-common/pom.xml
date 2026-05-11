@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>com.galaxy</groupId>
+        <artifactId>galaxy-parent</artifactId>
+        <version>${revision}</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+
+    <modules>
+        <module>galaxy-common-core</module>
+        <module>galaxy-common-redis</module>
+        <module>galaxy-common-mybatis</module>
+        <module>galaxy-common-security</module>
+        <module>galaxy-common-web</module>
+        <module>galaxy-common-support</module>
+    </modules>
+
+    <artifactId>galaxy-common</artifactId>
+    <packaging>pom</packaging>
+
+    <description>
+        common 通用模块
+    </description>
+
+</project>

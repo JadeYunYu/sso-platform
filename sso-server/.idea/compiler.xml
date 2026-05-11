@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Annotation profile for galaxy-parent" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="false">
+          <entry name="E:/develop/Repository/com/github/therapi/therapi-runtime-javadoc-scribe/0.15.0/therapi-runtime-javadoc-scribe-0.15.0.jar" />
+          <entry name="E:/develop/Repository/com/github/therapi/therapi-runtime-javadoc/0.15.0/therapi-runtime-javadoc-0.15.0.jar" />
+          <entry name="E:/develop/Repository/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
+          <entry name="E:/develop/Repository/org/springframework/boot/spring-boot-configuration-processor/3.5.10/spring-boot-configuration-processor-3.5.10.jar" />
+          <entry name="E:/develop/Repository/io/github/linpeilie/mapstruct-plus-processor/1.5.0/mapstruct-plus-processor-1.5.0.jar" />
+          <entry name="E:/develop/Repository/io/github/linpeilie/mapstruct-plus/1.5.0/mapstruct-plus-1.5.0.jar" />
+          <entry name="E:/develop/Repository/org/mapstruct/mapstruct/1.6.3/mapstruct-1.6.3.jar" />
+          <entry name="E:/develop/Repository/io/github/linpeilie/mapstruct-plus-object-convert/1.5.0/mapstruct-plus-object-convert-1.5.0.jar" />
+          <entry name="E:/develop/Repository/cn/easii/tutelary-repackage-javapoet/1.0.5/tutelary-repackage-javapoet-1.0.5.jar" />
+          <entry name="E:/develop/Repository/org/mapstruct/mapstruct-processor/1.6.3/mapstruct-processor-1.6.3.jar" />
+          <entry name="E:/develop/Repository/org/mapstruct/tools/gem/gem-api/1.0.0.Alpha3/gem-api-1.0.0.Alpha3.jar" />
+          <entry name="E:/develop/Repository/org/projectlombok/lombok-mapstruct-binding/0.2.0/lombok-mapstruct-binding-0.2.0.jar" />
+        </processorPath>
+        <module name="galaxy-system" />
+        <module name="galaxy-common-mybatis" />
+        <module name="galaxy-admin" />
+        <module name="galaxy-sso" />
+        <module name="galaxy-common-security" />
+        <module name="galaxy-common-web" />
+        <module name="galaxy-common-redis" />
+        <module name="galaxy-common-core" />
+        <module name="galaxy-common-support" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="galaxy-job" target="17" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="galaxy-admin" options="-parameters" />
+      <module name="galaxy-common" options="-parameters" />
+      <module name="galaxy-common-core" options="-parameters" />
+      <module name="galaxy-common-mybatis" options="-parameters" />
+      <module name="galaxy-common-redis" options="-parameters" />
+      <module name="galaxy-common-security" options="-parameters" />
+      <module name="galaxy-common-support" options="-parameters" />
+      <module name="galaxy-common-web" options="-parameters" />
+      <module name="galaxy-job" options="-parameters" />
+      <module name="galaxy-modules" options="-parameters" />
+      <module name="galaxy-parent" options="-parameters" />
+      <module name="galaxy-sso" options="-parameters" />
+      <module name="galaxy-system" options="-parameters" />
+    </option>
+  </component>
+</project>

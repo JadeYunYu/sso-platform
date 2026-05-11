@@ -1,0 +1,6 @@
+com.galaxy.common.web.config.ResourcesConfig
+com.galaxy.common.web.config.I18nConfig
+com.galaxy.common.web.config.FilterConfig
+com.galaxy.common.web.config.CaptchaConfig
+com.galaxy.common.websocket.config.WebSocketConfig
+com.galaxy.common.sse.config.SseAutoConfiguration

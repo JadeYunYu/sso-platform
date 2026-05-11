@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.galaxy.sso.mapper.SsoAuthLogMapper">
+
+    <resultMap type="com.galaxy.sso.domain.vo.SsoAuthLogVo" id="SsoAuthLogVoResult">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="username" column="username"/>
+        <result property="realName" column="real_name"/>
+        <result property="deptId" column="dept_id"/>
+        <result property="deptName" column="dept_name"/>
+        <result property="appId" column="app_id"/>
+        <result property="appCode" column="app_code"/>
+        <result property="appName" column="app_name"/>
+        <result property="authType" column="auth_type"/>
+        <result property="protocol" column="protocol"/>
+        <result property="authLevel" column="auth_level"/>
+        <result property="tgtId" column="tgt_id"/>
+        <result property="ticketId" column="ticket_id"/>
+        <result property="scope" column="scope"/>
+        <result property="serviceUrl" column="service_url"/>
+        <result property="ipaddr" column="ipaddr"/>
+        <result property="loginLocation" column="login_location"/>
+        <result property="browser" column="browser"/>
+        <result property="os" column="os"/>
+        <result property="deviceType" column="device_type"/>
+        <result property="status" column="status"/>
+        <result property="errorCode" column="error_code"/>
+        <result property="errorMsg" column="error_msg"/>
+        <result property="authTime" column="auth_time"/>
+        <result property="durationMs" column="duration_ms"/>
+    </resultMap>
+
+    <sql id="selectSsoAuthLogVo">
+        select id, user_id, username, real_name, dept_id, dept_name,
+               app_id, app_code, app_name,
+               auth_type, protocol, auth_level,
+               tgt_id, ticket_id, scope,
+               service_url, ipaddr, login_location, browser, os, device_type,
+               status, error_code, error_msg,
+               auth_time, duration_ms
+        from sso_auth_log
+    </sql>
+
+</mapper>

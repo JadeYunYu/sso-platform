@@ -1,0 +1,58 @@
+// 管理后台样式
+@use 'sso-shared/styles' as *;
+
+// 布局相关样式已从 sso-shared 导入，这里只保留特定样式
+@use '../assets/styles/transition.scss';
+@use '../assets/styles/element-ui.scss';
+@use '../assets/styles/mixin.scss';
+
+// 管理后台特定样式
+.admin-container {
+  background: var(--card-bg);
+  border-radius: 4px;
+  padding: 20px;
+}
+
+// 搜索栏
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+// 表格工具栏
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+// 表单卡片
+.form-card {
+  max-width: 600px;
+}
+
+// 应用卡片网格
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* 表格右侧工具栏样式 */
+.top-right-btn {
+  margin-left: auto;
+}
+
+.el-dialog:not(.is-fullscreen) {
+  margin-top: 6vh !important;
+}
+
+.el-dialog.scrollbar .el-dialog__body {
+  overflow: auto;
+  overflow-x: hidden;
+  max-height: 70vh;
+  padding: 10px 20px 0;
+}

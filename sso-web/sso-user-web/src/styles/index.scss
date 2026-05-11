@@ -1,0 +1,96 @@
+// 用户端样式
+@use 'sso-shared/styles' as *;
+
+// 布局相关样式已从 sso-shared 导入，这里只保留特定样式
+@use '../assets/styles/transition.scss';
+@use '../assets/styles/element-ui.scss';
+@use '../assets/styles/mixin.scss';
+
+// 用户端特定样式
+.user-center-container {
+  margin: 0 auto;
+}
+
+// 应用网格
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+// 个人信息页面
+.profile-container {
+  margin: 0 auto;
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: var(--card-bg);
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.profile-avatar {
+  flex-shrink: 0;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--el-text-color-primary);
+}
+
+.profile-dept {
+  font-size: 14px;
+  color: var(--el-text-color-secondary);
+  margin-top: 4px;
+}
+
+// 会话管理
+.session-card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-color);
+
+  &:hover {
+    border-color: var(--el-color-primary-light-5);
+  }
+}
+
+.session-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.session-info {
+  display: flex;
+  gap: 16px;
+}
+
+.session-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.session-label {
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+}
+
+.session-value {
+  color: var(--el-text-color-primary);
+  font-size: 14px;
+}

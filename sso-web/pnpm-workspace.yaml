@@ -1,0 +1,4 @@
+packages:
+  - 'sso-shared'
+  - 'sso-user-web'
+  - 'sso-admin-web'

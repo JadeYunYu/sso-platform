@@ -1,0 +1,1 @@
+export * from 'sso-shared/api/notice'

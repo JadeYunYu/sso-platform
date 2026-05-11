@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.galaxy.system.mapper.SysNoticeMapper">
+
+    <!-- 查询当前用户可见的公告列表（分页） -->
+    <select id="selectMyNoticePage" resultType="com.galaxy.system.domain.vo.SysNoticeVo">
+        SELECT n.*, CASE WHEN r.notice_id IS NOT NULL THEN 1 ELSE 0 END AS is_read
+        FROM sys_notice n
+        LEFT JOIN sys_notice_read r ON n.notice_id = r.notice_id AND r.user_id = #{query.userId}
+        WHERE n.status = '1'
+        AND (n.expire_time IS NULL OR n.expire_time > NOW())
+        <if test="query.noticeTitle != null and query.noticeTitle != ''">
+            AND n.notice_title LIKE CONCAT('%', #{query.noticeTitle}, '%')
+        </if>
+        <if test="query.noticeType != null and query.noticeType != ''">
+            AND n.notice_type = #{query.noticeType}
+        </if>
+        <if test="query.source != null and query.source != ''">
+            AND n.source = #{query.source}
+        </if>
+        <if test="!query.isSuperAdmin">
+            AND (n.target_dept IS NULL OR n.target_dept = '' OR FIND_IN_SET(#{query.deptId}, n.target_dept))
+            AND (n.target_role IS NULL OR n.target_role = ''
+                <foreach collection="query.roleIds" item="roleId" open=" OR (" separator=" OR " close=")">
+                    FIND_IN_SET(#{roleId}, n.target_role)
+                </foreach>
+            )
+        </if>
+        ORDER BY n.is_top DESC, n.publish_time DESC
+    </select>
+
+    <!-- 查询当前用户未读公告数量 -->
+    <select id="selectUnreadCount" resultType="int">
+        SELECT COUNT(*)
+        FROM sys_notice n
+        WHERE n.status = '1'
+        AND (n.expire_time IS NULL OR n.expire_time > NOW())
+        <if test="!query.isSuperAdmin">
+            AND (n.target_dept IS NULL OR n.target_dept = '' OR FIND_IN_SET(#{query.deptId}, n.target_dept))
+            AND (n.target_role IS NULL OR n.target_role = ''
+                <foreach collection="query.roleIds" item="roleId" open=" OR (" separator=" OR " close=")">
+                    FIND_IN_SET(#{roleId}, n.target_role)
+                </foreach>
+            )
+        </if>
+        AND NOT EXISTS (
+            SELECT 1 FROM sys_notice_read r
+            WHERE r.notice_id = n.notice_id AND r.user_id = #{query.userId}
+        )
+    </select>
+
+    <!-- 查询当前用户可见的所有公告ID列表 -->
+    <select id="selectVisibleNoticeIds" resultType="java.lang.Long">
+        SELECT n.notice_id
+        FROM sys_notice n
+        WHERE n.status = '1'
+        AND (n.expire_time IS NULL OR n.expire_time > NOW())
+        <if test="!query.isSuperAdmin">
+            AND (n.target_dept IS NULL OR n.target_dept = '' OR FIND_IN_SET(#{query.deptId}, n.target_dept))
+            AND (n.target_role IS NULL OR n.target_role = ''
+                <foreach collection="query.roleIds" item="roleId" open=" OR (" separator=" OR " close=")">
+                    FIND_IN_SET(#{roleId}, n.target_role)
+                </foreach>
+            )
+        </if>
+    </select>
+
+</mapper>

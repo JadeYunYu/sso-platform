@@ -1,0 +1,1 @@
+export { getDicts } from 'sso-shared/api/dict'

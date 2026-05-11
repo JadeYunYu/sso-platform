@@ -1,0 +1,53 @@
+{
+  "name": "sso-shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./components": "./src/components/index.js",
+    "./components/*": "./src/components/*/index.vue",
+    "./utils": "./src/utils/index.js",
+    "./utils/*": "./src/utils/*.js",
+    "./api": "./src/api/index.js",
+    "./api/*": "./src/api/*.js",
+    "./composables": "./src/composables/index.js",
+    "./composables/*": "./src/composables/*.js",
+    "./styles": "./src/styles/index.scss",
+    "./styles/*": "./src/styles/*.scss",
+    "./constants": "./src/constants/index.js",
+    "./constants/*": "./src/constants/*.js",
+    "./config": "./src/config/index.js",
+    "./config/*": "./src/config/*.js",
+    "./store": "./src/store/index.js",
+    "./store/*": "./src/store/*.js",
+    "./store/modules": "./src/store/modules/index.js",
+    "./store/modules/*": "./src/store/modules/*.js",
+    "./layout": "./src/layout/index.js",
+    "./layout/*": "./src/layout/*.js",
+    "./layout/composables": "./src/layout/composables/index.js",
+    "./layout/composables/*": "./src/layout/composables/*.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "js-cookie": "^3.0.5",
+    "jsencrypt": "^3.5.4",
+    "crypto-js": "^4.2.0",
+    "fuse.js": "7.1.0",
+    "dayjs": "^1.11.19",
+    "mitt": "^3.0.1",
+    "nprogress": "^0.2.0",
+    "await-to-js": "^3.0.0",
+    "@vueuse/core": "^14.1.0",
+    "element-plus": "^2.13.1",
+    "@element-plus/icons-vue": "^2.3.2",
+    "pinia": "^3.0.4",
+    "vue-router": "^4.6.4",
+    "file-saver": "^2.0.5",
+    "vue-cropper": "^1.1.4"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.26"
+  }
+}

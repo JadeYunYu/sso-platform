@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.galaxy.sso.mapper.SsoAppMapper">
+
+    <resultMap type="com.galaxy.sso.domain.SsoApp" id="SsoAppResult">
+        <id property="id" column="id"/>
+        <result property="appCode" column="app_code"/>
+        <result property="appName" column="app_name"/>
+        <result property="appType" column="app_type"/>
+        <result property="protocol" column="protocol"/>
+        <result property="clientId" column="client_id"/>
+        <result property="clientSecret" column="client_secret"/>
+        <result property="serviceUrls" column="service_urls"/>
+        <result property="scopes" column="scopes"/>
+        <result property="securityLevel" column="security_level"/>
+        <result property="syncEnabled" column="sync_enabled"/>
+        <result property="syncResources" column="sync_resources"/>
+        <result property="syncBaseUrl" column="sync_base_url"/>
+        <result property="logoutUrl" column="logout_url"/>
+        <result property="logo" column="logo"/>
+        <result property="description" column="description"/>
+        <result property="homeUrl" column="home_url"/>
+        <!-- CAS配置 -->
+        <result property="enableSingleLogout" column="enable_single_logout"/>
+        <!-- OAuth2配置 -->
+        <result property="accessTokenExpire" column="access_token_expire"/>
+        <result property="refreshTokenExpire" column="refresh_token_expire"/>
+        <result property="grantTypes" column="grant_types"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectSsoAppVo">
+        select id, app_code, app_name, app_type, protocol, client_id, client_secret,
+               service_urls, scopes, security_level, sync_enabled, sync_resources, sync_base_url, logout_url,
+               logo, description, home_url,
+               enable_single_logout,
+               access_token_expire, refresh_token_expire, grant_types,
+               status, create_time, update_time
+        from sso_app
+    </sql>
+
+    <select id="selectByClientId" parameterType="String" resultMap="SsoAppResult">
+        <include refid="selectSsoAppVo"/>
+        where client_id = #{clientId} and del_flag = '0'
+    </select>
+
+    <select id="selectByAppCode" parameterType="String" resultMap="SsoAppResult">
+        <include refid="selectSsoAppVo"/>
+        where app_code = #{appCode} and del_flag = '0'
+    </select>
+
+    <select id="selectSyncEnabledApps" resultMap="SsoAppResult">
+        <include refid="selectSsoAppVo"/>
+        where sync_enabled = 1 and status = '0' and del_flag = '0'
+    </select>
+
+    <select id="selectUserApps" parameterType="Long" resultMap="SsoAppResult">
+        <include refid="selectSsoAppVo"/>
+        where id in (
+            select ra.app_id from sys_role_app ra
+            inner join sys_user_role ur on ra.role_id = ur.role_id
+            where ur.user_id = #{userId}
+        )
+        and status = '0' and del_flag = '0'
+        order by app_name
+    </select>
+
+</mapper>

@@ -1,0 +1,250 @@
+@use './variables.scss' as *;
+
+// ============================================
+// 布局公共样式
+// ============================================
+
+// Header 公共样式
+.layout-header {
+  display: flex;
+  align-items: center;
+  height: var(--header-height, $base-header-height);
+  background: var(--navbar-bg, #fff);
+  flex-shrink: 0;
+  position: relative;
+  border-bottom: 1px solid var(--border-color);
+
+  .header-spacer {
+    flex: 1;
+  }
+
+  // 渐变阴影分隔
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(to bottom, var(--border-shadow), transparent);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+// Sidebar 公共样式
+.layout-sidebar {
+  width: var(--sidebar-width, $base-sidebar-width);
+  flex-shrink: 0;
+  background: var(--sidebar-bg);
+  overflow: hidden;
+  transition: width 0.3s;
+  position: relative;
+  border-right: 1px solid var(--border-color);
+
+  // 渐变阴影分隔
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -6px;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(to right, var(--border-shadow), transparent);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  // 覆盖全局 aside 样式
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: var(--sidebar-bg) !important;
+
+  // 覆盖 .sidebar-container 的 fixed 定位
+  :deep(.sidebar-container) {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: auto !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+  }
+}
+
+// 收起状态
+.sidebar-collapsed .layout-sidebar {
+  width: $base-sidebar-collapsed-width;
+}
+
+// Main 公共样式（不设置 flex-direction，让各布局自己决定）
+.layout-main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  background: var(--main-bg);
+}
+
+// Content 公共样式
+.layout-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--main-bg);
+}
+
+// 移动端遮罩
+.mobile-mask {
+  position: fixed;
+  top: $base-header-height;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 999;
+}
+
+// 内容最大化
+.content-maximized {
+  .layout-sidebar,
+  .layout-main .layout-header,
+  .primary-sidebar,
+  .secondary-sidebar {
+    display: none;
+  }
+}
+
+// ============================================
+// Sidebar Container 样式（从 sidebar.scss 移入）
+// ============================================
+
+.sidebar-container {
+  height: 100%;
+  transition: width 0.3s;
+  display: flex;
+  flex-direction: column;
+
+  .el-scrollbar {
+    flex: 1;
+    height: 0;
+  }
+
+  .el-menu {
+    border: none;
+    width: 100% !important;
+    height: 100%;
+  }
+
+  // 菜单项样式
+  .el-menu-item {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+
+    &.is-active {
+      color: var(--el-color-primary);
+      background-color: var(--menu-hover-bg) !important;
+    }
+
+    &:hover {
+      background-color: var(--menu-hover-bg) !important;
+    }
+  }
+
+  // 子菜单样式
+  .el-sub-menu__title {
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+
+    &:hover {
+      background-color: var(--menu-hover-bg) !important;
+    }
+  }
+
+  // 收起状态
+  &.collapsed {
+    .el-sub-menu__title,
+    .el-menu-item {
+      padding: 0 !important;
+      justify-content: center;
+    }
+
+    .el-sub-menu__title .svg-icon,
+    .el-menu-item .svg-icon {
+      font-size: 20px;
+    }
+  }
+}
+
+// ============================================
+// 垂直菜单样式（从 sidebar.scss 移入）
+// ============================================
+
+.el-menu--vertical {
+  .svg-icon {
+    margin-right: 16px;
+  }
+
+  .nest-menu .el-sub-menu > .el-sub-menu__title,
+  .el-menu-item {
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.06) !important;
+    }
+  }
+
+  // 子菜单过长时的滚动条
+  > .el-menu--popup {
+    max-height: 100vh;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar-track-piece {
+      background: #d3dce6;
+    }
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #99a9bf;
+      border-radius: 20px;
+    }
+  }
+}
+
+// ============================================
+// 移动端响应式（从 sidebar.scss 移入）
+// ============================================
+
+@media (max-width: 992px) {
+  .layout-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 1001;
+    transform: translateX(0);
+    transition: transform 0.28s;
+
+    &.sidebar-collapsed {
+      transform: translateX(-100%);
+    }
+  }
+
+  .mobile-mask {
+    display: block;
+  }
+}
+
+// ============================================
+// 基础尺寸变量（供 SCSS 使用）
+// ============================================
+$base-sidebar-width: 200px;
+$base-sidebar-collapsed-width: 54px;
+$base-header-height: 50px;
+$base-sidebar-logo-height: 50px;

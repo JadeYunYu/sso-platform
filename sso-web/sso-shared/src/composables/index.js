@@ -1,0 +1,5 @@
+export { usePermission, hasPermissionOr, hasPermissionAnd, hasRoleOr, hasRoleAnd, authPermission, authRole } from './usePermission'
+export { useMessage } from './useMessage'
+export { useDict, getDictLabel, getDictLabels, getDictItem, clearDictCache } from './useDict'
+export { useTab } from './useTab'
+export { useDownload, useSimpleDownload } from './useDownload'

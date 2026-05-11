@@ -1,0 +1,5 @@
+com.galaxy.common.encrypt.config.EncryptorAutoConfiguration
+com.galaxy.common.json.config.JacksonConfig
+com.galaxy.common.idempotent.config.IdempotentConfig
+com.galaxy.common.ratelimiter.config.RateLimiterConfig
+com.galaxy.common.sms.config.SmsAutoConfiguration
